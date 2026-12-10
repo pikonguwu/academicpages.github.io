@@ -3,10 +3,13 @@ layout: compress
 ---
 {% include base_path %}
 <!doctype html>
-<html lang="{{ site.locale | slice: 0,2 }}" class="no-js">
+<html lang="{{ site.locale | slice: 0,2 }}" class="no-js" data-theme="dark">
   <head>
     {% include head.html %}
     {% include head/custom.html %}
+    <script>
+      try { if (localStorage.getItem('theme') === 'light') document.documentElement.removeAttribute('data-theme'); } catch (_) {}
+    </script>
     <script type="importmap">
       {"imports":{"three":"{{ '/assets/js/three/three.module.min.js' | relative_url }}","three/addons/":"{{ '/assets/js/three/addons/' | relative_url }}"}}
     </script>

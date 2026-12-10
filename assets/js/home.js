@@ -165,7 +165,7 @@
   }
   let savedTheme;
   try { savedTheme = localStorage.getItem('theme'); } catch (_) { /* Browser storage is optional. */ }
-  applyTheme(savedTheme === 'dark');
+  applyTheme(savedTheme !== 'light');
   theme.addEventListener('click', () => {
     const dark = !document.documentElement.hasAttribute('data-theme');
     applyTheme(dark);

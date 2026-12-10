@@ -91,10 +91,13 @@ const base = process.argv[2] || 'http://127.0.0.1:4000/academicpages.github.io/'
       assert.deepEqual(lines, [1, 1, 1, 1], `Research titles at ${width}px`);
       await page.locator('.archive-back').click();
     }
-    await page.locator('.archive-theme').click();
     assert.equal(await page.locator('html').getAttribute('data-theme'), 'dark');
+    await page.locator('.archive-theme').click();
+    assert.equal(await page.locator('html').getAttribute('data-theme'), null);
     await page.reload();
     await page.locator('.archive-boot').waitFor({ state: 'hidden' });
+    assert.equal(await page.locator('html').getAttribute('data-theme'), null);
+    await page.locator('.archive-theme').click();
     assert.equal(await page.locator('html').getAttribute('data-theme'), 'dark');
     assert.deepEqual(errors, []);
     console.log('PASS: responsive layouts and persistent dark theme');

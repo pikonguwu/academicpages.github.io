@@ -119,6 +119,35 @@ html[data-theme="dark"] .archive-home {
 .paper__venue strong { font-weight: 500; color: var(--archive-accent); }
 .paper p > strong, .paper a { color: var(--archive-ink); }
 .paper a { white-space: nowrap; }
+.archive-home .paper a.paper__title-link,
+.archive-home .paper a.paper__title-link:visited,
+.archive-home .paper a.paper__title-link:hover,
+.archive-home .paper a.paper__title-link:active,
+.archive-home .paper a.paper__title-link:focus {
+  color: var(--archive-ink);
+  white-space: normal;
+}
+.archive-home .paper a.paper__title-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--archive-line);
+}
+.paper .paper__tldr {
+  margin-top: 8px;
+  color: var(--archive-ink);
+  opacity: .84;
+  font-size: 12px;
+  line-height: 1.65;
+}
+.paper__tag {
+  display: inline-block;
+  margin-right: 7px;
+  color: var(--archive-accent);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: .09em;
+  vertical-align: 1px;
+}
 .archive-text-link { display: flex; justify-content: space-between; gap: 20px; padding: 20px 0; font-size: 11px; border-bottom: 1px solid var(--archive-line); }
 .timeline__item { display: grid; grid-template-columns: 93px 1fr; gap: 20px; padding: 30px 0; border-bottom: 1px solid var(--archive-line); }
 .timeline__date { font-size: 10px; line-height: 1.8; color: var(--archive-muted); }
