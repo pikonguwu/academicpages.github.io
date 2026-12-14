@@ -38,7 +38,7 @@ author_profile: false
         <div class="archive-music-player" id="archive-aplayer"></div>
       </div>
     </div>
-    <button class="archive-theme" type="button" aria-label="Switch to light theme" title="Switch theme">◐</button>
+    <button class="archive-theme" type="button" aria-label="Switch to dark theme" title="Switch theme">◐</button>
   </nav>
 </header>
 
