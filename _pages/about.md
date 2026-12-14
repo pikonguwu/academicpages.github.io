@@ -82,7 +82,7 @@ author_profile: false
       <header class="document-heading"><p class="archive-kicker">FILE P–001 <span>/</span> RESEARCH OUTPUT</p><h2 id="publications-title" tabindex="-1">Publications</h2><p class="document-meta">PAPERS &amp; PREPRINTS <span>2026</span></p></header>
       <div class="paper-list">
       <article class="paper" data-reveal>
-        <p><span class="paper__venue">[<strong>Under Review</strong>]</span> <em>Duo: Towards Spatiotemporal Action Coordination in Bimanual Policies</em>. <strong>Zhimu Zhou*</strong>, Yuqi Yang*, Yixin Lin, Junsen Zhang, Jian Zhao, Jiayu Zhong, Jiaxun Sun, Bingxin Wang, Binhua Zuo, Bo Zhao.</p>
+        <p><span class="paper__venue">[<strong>Under Review</strong>]</span> <em><a class="paper__title-link" href="https://arxiv.org/abs/2611.32108" target="_blank" rel="noopener">Duo: Towards Spatiotemporal Action Coordination in Bimanual Policies</a></em>. <strong>Zhimu Zhou*</strong>, Yuqi Yang*, Yixin Lin, Junsen Zhang, Jian Zhao, Jiayu Zhong, Jiaxun Sun, Bingxin Wang, Binhua Zuo, Bo Zhao.</p>
         <p class="paper__tldr"><span class="paper__tag">TL;DR</span> Arm-wise state and action tokens with coupled generation in a shared Transformer, improving bimanual VLA and WAM policies.</p>
       </article>
 
@@ -92,22 +92,22 @@ author_profile: false
       </article>
 
       <article class="paper" data-reveal>
-        <p><span class="paper__venue">[<strong>NeurIPS 2026</strong>]</span> <em><a class="paper__title-link" href="https://arxiv.org/abs/2604.22868" target="_blank" rel="noopener">Probing Visual Planning in Image Editing Models</a></em>. <strong>Zhimu Zhou</strong>, Yanpeng Zhao, Qiuyu Liao, Bo Zhao, Xiaojian Ma. <a href="https://arxiv.org/abs/2604.22868" target="_blank" rel="noopener">[<strong>Paper</strong>]</a></p>
+        <p><span class="paper__venue">[<strong>NeurIPS 2026</strong>]</span> <em><a class="paper__title-link" href="https://arxiv.org/abs/2604.22868" target="_blank" rel="noopener">Probing Visual Planning in Image Editing Models</a></em>. <strong>Zhimu Zhou</strong>, Yanpeng Zhao, Qiuyu Liao, Bo Zhao, Xiaojian Ma.</p>
         <p class="paper__tldr"><span class="paper__tag">TL;DR</span> Reframes visual planning as a single-step image transformation (EAR) and introduces AMAZE, a procedurally generated benchmark of abstract planning puzzles.</p>
       </article>
 
       <article class="paper" data-reveal>
-        <p><span class="paper__venue">[<strong>ICASSP 2026</strong>]</span> <em><a class="paper__title-link" href="https://arxiv.org/abs/2508.16654" target="_blank" rel="noopener">MSNav: Zero-Shot Vision-and-Language Navigation with Dynamic Memory and LLM Spatial Reasoning</a></em>. Chenghao Liu*, <strong>Zhimu Zhou*</strong>, Jiachen Zhang, Minghao Zhang, Songfang Huang, Huiling Duan. <a href="https://arxiv.org/abs/2508.16654" target="_blank" rel="noopener">[<strong>Paper</strong>]</a></p>
+        <p><span class="paper__venue">[<strong>ICASSP 2026</strong>]</span> <em><a class="paper__title-link" href="https://arxiv.org/abs/2508.16654" target="_blank" rel="noopener">MSNav: Zero-Shot Vision-and-Language Navigation with Dynamic Memory and LLM Spatial Reasoning</a></em>. Chenghao Liu*, <strong>Zhimu Zhou*</strong>, Jiachen Zhang, Minghao Zhang, Songfang Huang, Huiling Duan.</p>
         <p class="paper__tldr"><span class="paper__tag">TL;DR</span> A modular framework combining dynamic map memory, spatial reasoning, and LLM-based decision making for zero-shot vision-and-language navigation.</p>
       </article>
 
       <article class="paper" data-reveal>
-        <p><span class="paper__venue">[<strong>AAAI 2026</strong>]</span> <em><a class="paper__title-link" href="https://doi.org/10.1609/aaai.v40i22.38910" target="_blank" rel="noopener">TTF-VLA: Temporal Token Fusion via Pixel-Attention Integration for Vision-Language-Action Models</a></em>. Chenghao Liu*, Jiachen Zhang*, Chengxuan Li*, <strong>Zhimu Zhou</strong>, Shixin Wu, Songfang Huang, Huiling Duan. <a href="https://doi.org/10.1609/aaai.v40i22.38910" target="_blank" rel="noopener">[<strong>Paper</strong>]</a></p>
+        <p><span class="paper__venue">[<strong>AAAI 2026</strong>]</span> <em><a class="paper__title-link" href="https://doi.org/10.1609/aaai.v40i22.38910" target="_blank" rel="noopener">TTF-VLA: Temporal Token Fusion via Pixel-Attention Integration for Vision-Language-Action Models</a></em>. Chenghao Liu*, Jiachen Zhang*, Chengxuan Li*, <strong>Zhimu Zhou</strong>, Shixin Wu, Songfang Huang, Huiling Duan.</p>
         <p class="paper__tldr"><span class="paper__tag">TL;DR</span> A training-free temporal token fusion method that selectively integrates historical and current visual tokens via pixel difference and attention relevance.</p>
       </article>
 
       <article class="paper" data-reveal>
-        <p><span class="paper__venue">[<strong>AAAI 2026</strong>]</span> <em><a class="paper__title-link" href="https://doi.org/10.1609/aaai.v40i41.40797" target="_blank" rel="noopener">GenPRM: Scaling Test-Time Compute of Process Reward Models via Generative Reasoning</a></em>. Jian Zhao*, Runze Liu*, Kaiyan Zhang, <strong>Zhimu Zhou</strong>, Junqi Gao, Dong Li, Jiafei Lyu, Zhouyi Qian, Biqing Qi, Xiu Li, Bowen Zhou. <a href="https://doi.org/10.1609/aaai.v40i41.40797" target="_blank" rel="noopener">[<strong>Paper</strong>]</a></p>
+        <p><span class="paper__venue">[<strong>AAAI 2026</strong>]</span> <em><a class="paper__title-link" href="https://doi.org/10.1609/aaai.v40i41.40797" target="_blank" rel="noopener">GenPRM: Scaling Test-Time Compute of Process Reward Models via Generative Reasoning</a></em>. Jian Zhao*, Runze Liu*, Kaiyan Zhang, <strong>Zhimu Zhou</strong>, Junqi Gao, Dong Li, Jiafei Lyu, Zhouyi Qian, Biqing Qi, Xiu Li, Bowen Zhou.</p>
         <p class="paper__tldr"><span class="paper__tag">TL;DR</span> A generative process reward model that performs explicit chain-of-thought reasoning and code verification before judging each reasoning step.</p>
       </article>
     </div>
