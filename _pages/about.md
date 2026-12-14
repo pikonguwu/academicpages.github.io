@@ -21,14 +21,23 @@ author_profile: false
     <a href="#research">RESEARCH</a>
     <a href="mailto:piekeniuszwu@gmail.com">EMAIL <span aria-hidden="true">↗</span></a>
     <a href="https://github.com/pikonguwu" target="_blank" rel="noopener">GITHUB <span aria-hidden="true">↗</span></a>
-    <details class="archive-music">
-      <summary aria-label="Music playlist" title="Music playlist">♪</summary>
-      <div class="archive-music-panel">
-        <iframe title="循环 · NetEase Cloud Music" data-src="https://music.163.com/outchain/player?type=2&amp;id=3319460922&amp;auto=1&amp;height=66" data-playlist="https://music.163.com/outchain/player?type=0&amp;id=18336730585&amp;auto=0&amp;height=430" allow="autoplay" hidden></iframe>
-        <button type="button" class="archive-music-switch" hidden>Browse playlist</button>
-        <a href="https://music.163.com/playlist?id=18336730585" target="_blank" rel="noopener">Open in NetEase Cloud Music ↗</a>
+    <div class="archive-music" data-playlist-id="18727134921" data-aplayer-js="{{ '/assets/vendor/aplayer/APlayer.min.js' | relative_url }}">
+      <button type="button" class="archive-music-toggle" aria-expanded="false" aria-controls="archive-music-panel" aria-label="Open music player">
+        <span class="archive-music-eq" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="archive-music-label">MUSIC</span>
+      </button>
+      <div class="archive-music-panel" id="archive-music-panel" role="region" aria-label="NetEase Cloud Music player" hidden>
+        <div class="archive-music-head">
+          <span class="archive-music-title">AUDIO ARCHIVE <span>/</span> NETEASE</span>
+          <div class="archive-music-actions">
+            <a href="https://music.163.com/#/playlist?id=18727134921" target="_blank" rel="noopener">NETEASE ↗</a>
+            <button type="button" class="archive-music-close" aria-label="Minimize music player" title="Minimize (music keeps playing)">×</button>
+          </div>
+        </div>
+        <div class="archive-music-status" role="status">LOADING PLAYLIST…</div>
+        <div class="archive-music-player" id="archive-aplayer"></div>
       </div>
-    </details>
+    </div>
     <button class="archive-theme" type="button" aria-label="Switch to light theme" title="Switch theme">◐</button>
   </nav>
 </header>

@@ -8,24 +8,140 @@
   const access = app.querySelector('.archive-access');
   const theme = app.querySelector('.archive-theme');
   const music = app.querySelector('.archive-music');
-  music?.addEventListener('toggle', () => {
-    const player = music.querySelector('iframe');
-    if (music.open && !player.hasAttribute('src')) {
-      player.src = player.dataset.src;
-      player.hidden = false;
-      const switcher = music.querySelector('.archive-music-switch');
-      if (switcher) switcher.hidden = false;
+  const musicToggle = music?.querySelector('.archive-music-toggle');
+  const musicPanel = music?.querySelector('.archive-music-panel');
+  const musicClose = music?.querySelector('.archive-music-close');
+  const musicStatus = music?.querySelector('.archive-music-status');
+  const musicPlayerEl = music?.querySelector('.archive-music-player');
+  const musicLabel = music?.querySelector('.archive-music-label');
+  let aplayer = null;
+  let musicLoading = false;
+  let musicLoaded = false;
+  let aplayerScriptPromise = null;
+
+  function loadAPlayerScript(src) {
+    if (window.APlayer) return Promise.resolve();
+    if (aplayerScriptPromise) return aplayerScriptPromise;
+    aplayerScriptPromise = new Promise((resolve, reject) => {
+      const el = document.createElement('script');
+      el.src = src;
+      el.async = true;
+      el.onload = () => resolve();
+      el.onerror = () => {
+        aplayerScriptPromise = null;
+        reject(new Error('Failed to load APlayer script'));
+      };
+      document.head.appendChild(el);
+    });
+    return aplayerScriptPromise;
+  }
+
+  async function fetchPlaylist(id) {
+    const endpoints = [
+      `https://api.qijieya.cn/meting/?server=netease&type=playlist&id=${encodeURIComponent(id)}`,
+      `https://api.injahow.cn/meting/?server=netease&type=playlist&id=${encodeURIComponent(id)}`
+    ];
+    for (const endpoint of endpoints) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 8000);
+      try {
+        const res = await fetch(endpoint, { signal: controller.signal });
+        if (!res.ok) continue;
+        const data = await res.json();
+        if (Array.isArray(data) && data.length > 0) {
+          return data.map(item => ({
+            name: item.name || item.title || 'Untitled',
+            artist: item.artist || item.author || 'Unknown',
+            url: item.url,
+            cover: item.pic || item.cover || ''
+          })).filter(item => Boolean(item.url));
+        }
+      } catch (_) {
+        // Try fallback endpoint.
+      } finally {
+        clearTimeout(timer);
+      }
     }
-  });
-  music?.querySelector('.archive-music-switch')?.addEventListener('click', event => {
-    const player = music.querySelector('iframe');
-    const showPlaylist = player.classList.toggle('show-playlist');
-    player.src = showPlaylist ? player.dataset.playlist : player.dataset.src;
-    player.title = (showPlaylist ? 'band' : '循环') + ' · NetEase Cloud Music';
-    event.currentTarget.textContent = showPlaylist ? 'Back to 循环' : 'Browse playlist';
+    throw new Error('Unable to load playlist');
+  }
+
+  async function initMusicPlayer() {
+    if (!music || musicLoading || musicLoaded) return;
+    musicLoading = true;
+    musicStatus.hidden = false;
+    musicStatus.textContent = 'LOADING PLAYLIST…';
+    try {
+      const [, tracks] = await Promise.all([
+        loadAPlayerScript(music.dataset.aplayerJs),
+        fetchPlaylist(music.dataset.playlistId)
+      ]);
+      if (!tracks.length) throw new Error('Empty playlist');
+      aplayer = new window.APlayer({
+        container: musicPlayerEl,
+        fixed: false,
+        mini: false,
+        autoplay: false,
+        theme: document.documentElement.hasAttribute('data-theme') ? '#d2af7a' : '#916b43',
+        loop: 'all',
+        order: 'list',
+        preload: 'metadata',
+        volume: 0.7,
+        mutex: true,
+        listFolded: false,
+        listMaxHeight: 220,
+        audio: tracks
+      });
+      const updatePlayingLabel = index => {
+        const track = tracks[index];
+        if (!track) return;
+        musicLabel.textContent = track.name;
+        musicToggle.title = `Now playing: ${track.name}`;
+      };
+      aplayer.on('play', () => {
+        music.classList.add('is-playing');
+        updatePlayingLabel(aplayer.list.index);
+      });
+      const clearPlaying = () => {
+        music.classList.remove('is-playing');
+        musicLabel.textContent = 'MUSIC';
+        musicToggle.title = '';
+      };
+      aplayer.on('pause', clearPlaying);
+      aplayer.on('ended', clearPlaying);
+      aplayer.on('listswitch', ({ index }) => {
+        if (!aplayer.audio.paused) updatePlayingLabel(index);
+      });
+      musicStatus.hidden = true;
+      musicLoaded = true;
+    } catch (_) {
+      musicStatus.hidden = false;
+      musicStatus.textContent = 'UNABLE TO LOAD PLAYLIST ';
+      const retry = document.createElement('button');
+      retry.type = 'button';
+      retry.className = 'archive-music-retry';
+      retry.textContent = 'RETRY';
+      retry.addEventListener('click', () => initMusicPlayer());
+      musicStatus.appendChild(retry);
+    } finally {
+      musicLoading = false;
+    }
+  }
+
+  function setMusicPanelOpen(open) {
+    if (!musicPanel || !musicToggle) return;
+    musicPanel.hidden = !open;
+    musicToggle.setAttribute('aria-expanded', String(open));
+    music.classList.toggle('is-open', open);
+    if (open && !musicLoaded && !musicLoading) initMusicPlayer();
+  }
+
+  musicToggle?.addEventListener('click', () => setMusicPanelOpen(musicPanel.hidden));
+  musicClose?.addEventListener('click', () => {
+    setMusicPanelOpen(false);
+    musicToggle.focus();
   });
   document.addEventListener('click', event => {
-    if (music?.open && !music.contains(event.target)) music.open = false;
+    if (musicPanel && !musicPanel.hidden && !music.contains(event.target)) setMusicPanelOpen(false);
   });
   let selected = 0;
   let reading = false;
@@ -145,12 +261,13 @@
       return;
     }
     if (event.altKey || event.ctrlKey || event.metaKey || event.target.matches('input, textarea, select, [contenteditable]')) return;
-    if (event.key === 'Escape' && music?.open) {
-      music.open = false;
-      music.querySelector('summary').focus();
+    if (event.key === 'Escape' && musicPanel && !musicPanel.hidden) {
+      setMusicPanelOpen(false);
+      musicToggle.focus();
       return;
     }
     if (event.key === 'Escape' && reading) { event.preventDefault(); close(); }
+    if (event.target.closest('.archive-music-panel')) return;
     if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
       event.preventDefault(); select(selected + (event.key === 'ArrowRight' ? 1 : -1));
     }
